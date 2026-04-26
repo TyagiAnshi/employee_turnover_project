@@ -1,0 +1,210 @@
+{
+  "features": [
+    "Job_Satisfaction",
+    "Performance_Rating",
+    "Years_At_Company",
+    "Work_Life_Balance",
+    "Distance_From_Home",
+    "Monthly_Income",
+    "Education_Level",
+    "Age",
+    "Num_Companies_Worked",
+    "Employee_Role",
+    "Annual_Bonus",
+    "Training_Hours",
+    "Department",
+    "Annual_Bonus_Squared",
+    "Annual_Bonus_Training_Hours_Interaction"
+  ],
+  "metrics": {
+    "Baseline": {
+      "accuracy": 0.8815,
+      "precision": 0.8923,
+      "recall": 0.8657,
+      "f1": 0.8788,
+      "roc_auc": 0.9583,
+      "cv_f1_mean": 0.8639,
+      "cv_f1_std": 0.0343,
+      "confusion_matrix": [
+        [
+          122,
+          14
+        ],
+        [
+          18,
+          116
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.8714285714285714,
+          "recall": 0.8970588235294118,
+          "f1-score": 0.8840579710144928,
+          "support": 136.0
+        },
+        "1": {
+          "precision": 0.8923076923076924,
+          "recall": 0.8656716417910447,
+          "f1-score": 0.8787878787878788,
+          "support": 134.0
+        },
+        "accuracy": 0.8814814814814815,
+        "macro avg": {
+          "precision": 0.8818681318681318,
+          "recall": 0.8813652326602283,
+          "f1-score": 0.8814229249011858,
+          "support": 270.0
+        },
+        "weighted avg": {
+          "precision": 0.8817908017908018,
+          "recall": 0.8814814814814815,
+          "f1-score": 0.8814424437612842,
+          "support": 270.0
+        }
+      },
+      "coefficients": {
+        "Job_Satisfaction": 1.7751239942571655,
+        "Performance_Rating": 1.7435582328582737,
+        "Years_At_Company": 1.5029182555896672,
+        "Work_Life_Balance": 1.7350944122253955,
+        "Distance_From_Home": 1.6490616301319005,
+        "Monthly_Income": -0.14142932370290728,
+        "Education_Level": -0.28684379509627067,
+        "Age": -0.06741946359938933,
+        "Num_Companies_Worked": -0.026515738420808017,
+        "Employee_Role": 0.08754754487053343,
+        "Annual_Bonus": -0.18945087161137025,
+        "Training_Hours": 0.24912882207446838,
+        "Department": -0.09644531540941456,
+        "Annual_Bonus_Squared": 0.3811748025516451,
+        "Annual_Bonus_Training_Hours_Interaction": -0.31699728004971334
+      }
+    },
+    "Lasso": {
+      "accuracy": 0.8815,
+      "precision": 0.8923,
+      "recall": 0.8657,
+      "f1": 0.8788,
+      "roc_auc": 0.9583,
+      "cv_f1_mean": 0.8675,
+      "cv_f1_std": 0.0378,
+      "confusion_matrix": [
+        [
+          122,
+          14
+        ],
+        [
+          18,
+          116
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.8714285714285714,
+          "recall": 0.8970588235294118,
+          "f1-score": 0.8840579710144928,
+          "support": 136.0
+        },
+        "1": {
+          "precision": 0.8923076923076924,
+          "recall": 0.8656716417910447,
+          "f1-score": 0.8787878787878788,
+          "support": 134.0
+        },
+        "accuracy": 0.8814814814814815,
+        "macro avg": {
+          "precision": 0.8818681318681318,
+          "recall": 0.8813652326602283,
+          "f1-score": 0.8814229249011858,
+          "support": 270.0
+        },
+        "weighted avg": {
+          "precision": 0.8817908017908018,
+          "recall": 0.8814814814814815,
+          "f1-score": 0.8814424437612842,
+          "support": 270.0
+        }
+      },
+      "coefficients": {
+        "Job_Satisfaction": 1.7509448180999643,
+        "Performance_Rating": 1.7241557926636062,
+        "Years_At_Company": 1.4791456251696529,
+        "Work_Life_Balance": 1.7141626276417015,
+        "Distance_From_Home": 1.6298900388917659,
+        "Monthly_Income": -0.11803574503850597,
+        "Education_Level": -0.26824101988215365,
+        "Age": -0.04722403556348402,
+        "Num_Companies_Worked": -0.008468940321665027,
+        "Employee_Role": 0.07096136753098382,
+        "Annual_Bonus": 0.0,
+        "Training_Hours": 0.10479515823447286,
+        "Department": -0.08437609098661246,
+        "Annual_Bonus_Squared": 0.05886556682158292,
+        "Annual_Bonus_Training_Hours_Interaction": -0.1212943694885955
+      }
+    },
+    "Ridge": {
+      "accuracy": 0.8815,
+      "precision": 0.8923,
+      "recall": 0.8657,
+      "f1": 0.8788,
+      "roc_auc": 0.9583,
+      "cv_f1_mean": 0.8639,
+      "cv_f1_std": 0.0343,
+      "confusion_matrix": [
+        [
+          122,
+          14
+        ],
+        [
+          18,
+          116
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.8714285714285714,
+          "recall": 0.8970588235294118,
+          "f1-score": 0.8840579710144928,
+          "support": 136.0
+        },
+        "1": {
+          "precision": 0.8923076923076924,
+          "recall": 0.8656716417910447,
+          "f1-score": 0.8787878787878788,
+          "support": 134.0
+        },
+        "accuracy": 0.8814814814814815,
+        "macro avg": {
+          "precision": 0.8818681318681318,
+          "recall": 0.8813652326602283,
+          "f1-score": 0.8814229249011858,
+          "support": 270.0
+        },
+        "weighted avg": {
+          "precision": 0.8817908017908018,
+          "recall": 0.8814814814814815,
+          "f1-score": 0.8814424437612842,
+          "support": 270.0
+        }
+      },
+      "coefficients": {
+        "Job_Satisfaction": 1.778352644330519,
+        "Performance_Rating": 1.746515744556359,
+        "Years_At_Company": 1.5059197529337183,
+        "Work_Life_Balance": 1.737411557575044,
+        "Distance_From_Home": 1.6518810867508318,
+        "Monthly_Income": -0.1426841745467427,
+        "Education_Level": -0.2880418911053221,
+        "Age": -0.06834388728414609,
+        "Num_Companies_Worked": -0.02670919755004546,
+        "Employee_Role": 0.08743260090435288,
+        "Annual_Bonus": -0.1881204216415259,
+        "Training_Hours": 0.2512138121727644,
+        "Department": -0.09695139343420002,
+        "Annual_Bonus_Squared": 0.3821522764303066,
+        "Annual_Bonus_Training_Hours_Interaction": -0.3197878829421329
+      }
+    }
+  }
+}
