@@ -1,79 +1,156 @@
-📊 Employee Turnover Predictor
-An end-to-end Machine Learning web application that predicts employee attrition using
-Logistic Regression with L1 (Lasso) and L2 (Ridge) regularization.
-Built with Flask (REST API backend) + Streamlit (interactive dashboard frontend).
+# Employee Turnover Predictor 📊
 
-🗂️ Project Structure
+Machine Learning web app to predict employee attrition using **Logistic Regression** with **L1 (Lasso)** and **L2 (Ridge)** regularization.
+
+Built with:
+- Flask (REST API backend)
+- Streamlit (Interactive dashboard)
+- Scikit-learn for ML models
+
+---
+
+## Features
+✅ Employee Attrition Prediction  
+✅ Logistic Regression (Baseline, L1, L2)  
+✅ REST API for predictions  
+✅ Interactive Streamlit Dashboard  
+✅ Batch CSV Predictions  
+✅ Feature Importance Visualization  
+
+---
+
+## Project Structure
+
+```bash
 employee_turnover_predictor/
+│
 ├── data/
-│   └── generate_data.py        # Synthetic dataset generator
+│   └── generate_data.py
+│
 ├── backend/
-│   ├── train.py                # Model training + serialization
-│   ├── app.py                  # Flask REST API (port 5000)
-│   ├── employee_turnover.csv   # Generated after step 1
-│   └── saved_models/           # Pickled models + metrics.json
+│   ├── train.py
+│   ├── app.py
+│   └── saved_models/
+│
 ├── frontend/
-│   └── app.py                  # Streamlit dashboard (port 8501)
+│   └── app.py
+│
 ├── requirements.txt
 └── README.md
+```
 
-🚀 Quick Start
-1. Install dependencies
-bashpip install -r requirements.txt
-2. Generate the dataset
-bashpython data/generate_data.py
-3. Train the models
-bashpython backend/train.py
-4. Start the Flask API (terminal 1)
-bashpython backend/app.py
-5. Launch the Streamlit dashboard (terminal 2)
+---
 
-🔌 API Reference
-MethodEndpointDescriptionGET/api/healthService health checkGET/api/models/metricsAll model evaluation metricsGET/api/features?model=LassoFeature importance (coefficients)POST/api/predict?model=RidgeSingle employee prediction (JSON)POST/api/predict/batch?model=BaselineBulk CSV prediction
-Example — single prediction
-bashcurl -X POST http://localhost:5000/api/predict \
-  -H "Content-Type: application/json" \
-  -d '{"Age":30,"OverTime":1,"JobSatisfaction":2,"MonthlyIncome":4000}'
-Response:
-json{
-  "model": "Baseline",
-  "prediction": 1,
-  "label": "Will Leave",
-  "probability": 0.7234,
-  "risk_level": "High"
-}
+## Installation
 
-🧠 ML Architecture
-ModelRegularizationSolverKey BenefitBaseline LRNonelbfgsInterpretable baselineLasso (L1)L1 (C=0.5)liblinearAutomatic feature selectionRidge (L2)L2 (C=1.0)lbfgsHandles multicollinearity
-All models evaluated on:
+```bash
+pip install -r requirements.txt
+```
 
-Accuracy, Precision, Recall, F1, ROC-AUC
-5-Fold Cross-Validation (F1)
-Confusion Matrix
+---
 
-🖥️ Dashboard Pages
+## Run Project
 
-Model Comparison — grouped bar charts comparing all 3 models across 5 metrics
-Predict Employee — interactive form with sliders → real-time prediction + gauge chart
-Batch Prediction — CSV upload → bulk predictions table + downloadable results
-Feature Importance — horizontal coefficient bar chart (red = risk factor, green = protective)
+Generate dataset:
+```bash
+python data/generate_data.py
+```
 
+Train model:
+```bash
+python backend/train.py
+```
 
-💼 Resume Talking Points
+Start Flask API:
+```bash
+python backend/app.py
+```
 
-Built a decoupled ML system using Flask as a REST backend and Streamlit as the frontend,
-demonstrating understanding of service-oriented architecture.
-Implemented three regularization strategies (Baseline, L1, L2) and compared them using
-5-fold cross-validation, accuracy, F1, and ROC-AUC metrics.
-Designed 5 REST API endpoints handling both single and batch predictions with proper
-error handling and CORS support.
-Applied feature engineering with a logistic probability model to generate a realistic
-synthetic dataset with ~16% turnover rate, mirroring real-world class imbalance.
-Created an interactive Streamlit dashboard with 4 pages, dynamic Plotly charts,
-a gauge-style risk indicator, and downloadable prediction CSVs.
-Persisted trained models as pickle files with pre-computed metrics JSON to enable
-zero-inference-cost metric lookups.
+Run Streamlit Dashboard:
+```bash
+streamlit run frontend/app.py
+```
 
+Open:
 
-📦 Technologies
-Python · Flask · Streamlit · scikit-learn · Plotly · pandas · NumPy · REST API · pickle
+```bash
+http://localhost:8501
+```
+
+---
+
+## Models Used
+
+- Logistic Regression (Baseline)
+- Lasso Regression (L1)
+- Ridge Regression (L2)
+
+Evaluation Metrics:
+- Accuracy
+- Precision
+- Recall
+- F1 Score
+- ROC-AUC
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+|--------|----------|---------|
+| GET | /api/health | Health check |
+| GET | /api/models/metrics | Model metrics |
+| GET | /api/features | Feature importance |
+| POST | /api/predict | Single prediction |
+| POST | /api/predict/batch | Batch predictions |
+
+Example:
+```bash
+curl -X POST http://localhost:5000/api/predict \
+-H "Content-Type: application/json" \
+-d '{"Age":30,"MonthlyIncome":4000}'
+```
+
+---
+
+## Dashboard Features
+
+- Model Comparison Charts  
+- Employee Risk Prediction  
+- Batch CSV Predictions  
+- Feature Importance Visualization  
+
+---
+
+## Tech Stack
+- Python  
+- Flask  
+- Streamlit  
+- Scikit-learn  
+- Pandas  
+- NumPy  
+- Plotly  
+- REST APIs
+
+---
+
+## Key Highlights
+- End-to-end ML deployment project  
+- Flask + Streamlit architecture  
+- Multiple regularized models comparison  
+- Batch and real-time predictions  
+- Interactive analytics dashboard
+
+---
+
+## Future Improvements
+- Deploy on AWS/Render
+- Add more advanced models
+- Real HR dataset integration
+
+---
+
+## License
+MIT License
+
+⭐ If you like this project, give it a star.
